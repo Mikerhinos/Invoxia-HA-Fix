@@ -3,12 +3,14 @@
   "name": "Invoxia (unofficial)",
   "config_flow": true,
   "documentation": "https://github.com/timothyle97/invoxia-HA/blob/main/README.md",
-  "requirements": ["gps-tracker==0.9.0"],
+  "requirements": [],
   "ssdp": [],
   "zeroconf": [],
   "homekit": {},
   "dependencies": [],
-  "codeowners": ["@timothyle97"],
+  "codeowners": [
+    "@timothyle97"
+  ],
   "iot_class": "cloud_polling",
   "version": "2.1.2"
 }

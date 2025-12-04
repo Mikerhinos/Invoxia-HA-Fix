@@ -21,6 +21,12 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
     # Import the gps_tracker library lazily and handle import-time failures.
     try:
+        import os
+        import sys
+        # Add the vendored gps_tracker_lib directory to sys.path
+        lib_path = os.path.join(os.path.dirname(__file__), "gps_tracker_lib")
+        if lib_path not in sys.path:
+            sys.path.insert(0, lib_path)
         import gps_tracker  # type: ignore
     except Exception as err:
         # Import error or metadata KeyError in gps_tracker — fail setup cleanly so HA can retry
